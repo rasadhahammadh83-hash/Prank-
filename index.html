@@ -4,13 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   
-  <!-- WhatsApp Link Preview-க்காக -->
+  <!-- WhatsApp Link Preview Meta Tags (Cat.jpg என மாற்றப்பட்டுள்ளது) -->
   <title>IMG_20261206_144726.jpg</title>
+  <meta property="og:site_name" content="WhatsApp Image" />
   <meta property="og:title" content="IMG_20261206_144726.jpg" />
-  <meta property="og:description" content="1.4 MB" />
-  <meta property="og:image" content="https://i.ibb.co/SX5PKV6h/IMG-20261206-144726.jpg" />
+  <meta property="og:description" content="148 KB • Image" />
+  <meta property="og:url" content="https://rasadhahammadh83-hash.github.io/Prank-/" />
+  <meta property="og:image" content="https://rasadhahammadh83-hash.github.io/Prank-/Cat.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="600" />
+  <meta property="og:image:height" content="600" />
   <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
 
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
@@ -29,7 +33,7 @@
       overflow: hidden;
     }
 
-    /* 1. Pure Photo Screen (No text, no buttons, no sound) */
+    /* 1. Pure Photo Screen */
     #photo-screen {
       position: fixed;
       inset: 0;
@@ -164,9 +168,9 @@
 </head>
 <body>
 
-  <!-- Step 1: Pure Photo Only (No text, no sound) -->
+  <!-- Step 1: Pure Photo Only -->
   <div id="photo-screen" onclick="startPrank()">
-    <img src="https://i.ibb.co/SX5PKV6h/IMG-20261206-144726.jpg" alt="">
+    <img src="Cat.jpg" alt="">
   </div>
 
   <!-- Step 2: 10-Second Hack Screen -->
@@ -221,7 +225,6 @@
       if (started) return;
       started = true;
 
-      // 1. Full Screen
       const docEl = document.documentElement;
       if (docEl.requestFullscreen) {
         docEl.requestFullscreen().catch(() => {});
@@ -229,11 +232,9 @@
         docEl.webkitRequestFullscreen();
       }
 
-      // 2. Hide Photo & Show Hack Screen
       photoScreen.style.display = 'none';
       hackScreen.style.display = 'flex';
 
-      // 3. Vibration & Alarm Sound
       if (navigator.vibrate) {
         navigator.vibrate([500, 200, 500, 200, 700, 200, 800, 200, 1000]);
       }
@@ -251,7 +252,6 @@
         setTimeout(() => osc.stop(), 9500);
       } catch (e) {}
 
-      // 4. Start scrolling English hack text
       let lineIndex = 0;
       const textInterval = setInterval(() => {
         const p = document.createElement('div');
@@ -268,7 +268,6 @@
         terminal.scrollTop = terminal.scrollHeight;
       }, 320);
 
-      // 5. 10-Second Countdown
       let timeLeft = 10.0;
       const timerInterval = setInterval(() => {
         timeLeft -= 0.05;

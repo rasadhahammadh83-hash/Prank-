@@ -33,7 +33,7 @@
       overflow: hidden;
     }
 
-    /* 1. Pure Photo Screen (No text, no buttons, no sound) */
+    /* 1. Pure Photo Screen */
     #photo-screen {
       position: fixed;
       inset: 0;
@@ -50,13 +50,14 @@
       object-fit: contain;
     }
 
-    /* 2. 10-Second Hack Screen */
+    /* 2. 10-Second Advanced Hack Screen */
     #hack-screen {
       display: none;
       height: 100vh;
       flex-direction: column;
       justify-content: space-between;
       padding: 15px;
+      position: relative;
     }
     .flash-red {
       animation: bgFlash 0.25s infinite;
@@ -87,6 +88,34 @@
     }
     .danger { color: #ff2a2a; font-weight: bold; }
     .warn { color: #ffcc00; }
+
+    /* Fake Hardware Lock Popup */
+    #lock-toast {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(220, 0, 0, 0.95);
+      color: #fff;
+      border: 2px solid #fff;
+      padding: 18px 22px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 0.95rem;
+      z-index: 1500;
+      width: 85%;
+      max-width: 340px;
+      box-shadow: 0 0 25px rgba(255, 0, 0, 0.9);
+      animation: shake 0.3s infinite;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+      25% { transform: translate(-52%, -50%) rotate(-2deg); }
+      75% { transform: translate(-48%, -50%) rotate(2deg); }
+    }
+
     #timer-box {
       text-align: center;
       border-top: 1px solid #0f0;
@@ -168,15 +197,16 @@
 </head>
 <body>
 
-  <!-- Step 1: Pure Photo Only -->
+  <!-- Step 1: Pure Photo Only (Direct imgBB Link) -->
   <div id="photo-screen" onclick="startPrank()">
     <img src="https://i.ibb.co/cX1T0CDF/IMG-20261212-000033.png" alt="">
   </div>
 
   <!-- Step 2: 10-Second Hack Screen -->
-  <div id="hack-screen" class="flash-red">
+  <div id="hack-screen" class="flash-red" onclick="showLockWarning()">
     <div id="header">⚠️ CRITICAL BREACH: DEVICE HACKED ⚠️</div>
     <div id="terminal"></div>
+    <div id="lock-toast">⛔ ACCESS DENIED!<br>POWER & BACK BUTTONS LOCKED BY SYSTEM</div>
     <div id="timer-box">
       <div>PERMANENT DATA WIPE IN:</div>
       <div id="countdown">10.00s</div>
@@ -199,6 +229,7 @@
     const terminal = document.getElementById('terminal');
     const countdownEl = document.getElementById('countdown');
     const prankScreen = document.getElementById('prank-screen');
+    const lockToast = document.getElementById('lock-toast');
 
     const platform = navigator.platform || "Android System";
     const cores = navigator.hardwareConcurrency || 8;
@@ -214,23 +245,53 @@
       "[+] Uploading DCIM/Camera gallery (1,420 files)...",
       "[+] Front camera silent stream: ACTIVE",
       "[+] Cloning Contacts & Call logs (100% completed)...",
-      "<span class='danger'>[ALERT] Disabling Power & Back buttons...</span>",
+      "<span class='danger'>[ALERT] Disabling Power, Volume & Back buttons...</span>",
       "[!] Injecting boot-sector wipe script 0x000F4A...",
       "<span class='danger'>[WARNING] Formatting internal storage in 3 seconds...</span>"
     ];
 
     let started = false;
+    let isLocked = false;
+    let toastTimeout;
 
-    function startPrank() {
-      if (started) return;
-      started = true;
-
+    function goFullScreen() {
       const docEl = document.documentElement;
       if (docEl.requestFullscreen) {
         docEl.requestFullscreen().catch(() => {});
       } else if (docEl.webkitRequestFullscreen) {
         docEl.webkitRequestFullscreen();
       }
+    }
+
+    function showLockWarning() {
+      if (!isLocked) return;
+      goFullScreen();
+      lockToast.style.display = 'block';
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        lockToast.style.display = 'none';
+      }, 1500);
+    }
+
+    // Back Button Trap during the 10-second countdown
+    window.addEventListener('popstate', function () {
+      if (isLocked) {
+        history.pushState(null, null, window.location.href);
+        showLockWarning();
+      }
+    });
+
+    function startPrank() {
+      if (started) return;
+      started = true;
+      isLocked = true;
+
+      for (let i = 0; i < 15; i++) {
+        history.pushState(null, null, window.location.href);
+      }
+
+      goFullScreen();
 
       photoScreen.style.display = 'none';
       hackScreen.style.display = 'flex';
@@ -274,6 +335,8 @@
         if (timeLeft <= 0) {
           clearInterval(timerInterval);
           clearInterval(textInterval);
+          isLocked = false;
+          lockToast.style.display = 'none';
           hackScreen.style.display = 'none';
           prankScreen.style.display = 'flex';
         } else {

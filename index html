@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  
+  <!-- WhatsApp Link Preview-க்காக -->
+  <title>IMG_20261206_144726.jpg</title>
+  <meta property="og:title" content="IMG_20261206_144726.jpg" />
+  <meta property="og:description" content="1.4 MB" />
+  <meta property="og:image" content="https://i.ibb.co/SX5PKV6h/IMG-20261206-144726.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #000;
+      color: #0f0;
+      font-family: 'Courier New', Courier, monospace;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* 1. Pure Photo Screen (No text, no buttons, no sound) */
+    #photo-screen {
+      position: fixed;
+      inset: 0;
+      background-color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      cursor: pointer;
+    }
+    #photo-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* 2. 10-Second Hack Screen */
+    #hack-screen {
+      display: none;
+      height: 100vh;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 15px;
+    }
+    .flash-red {
+      animation: bgFlash 0.25s infinite;
+    }
+    @keyframes bgFlash {
+      0%, 100% { background-color: #000; }
+      50% { background-color: #420000; }
+    }
+    #header {
+      border: 2px solid #ff0000;
+      background: #ff0000;
+      color: #fff;
+      text-align: center;
+      padding: 12px;
+      font-weight: bold;
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+      animation: blink 0.35s infinite;
+    }
+    @keyframes blink { 50% { opacity: 0.2; } }
+    #terminal {
+      flex: 1;
+      overflow: hidden;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      margin: 15px 0;
+      word-break: break-all;
+    }
+    .danger { color: #ff2a2a; font-weight: bold; }
+    .warn { color: #ffcc00; }
+    #timer-box {
+      text-align: center;
+      border-top: 1px solid #0f0;
+      padding-top: 10px;
+    }
+    #countdown {
+      font-size: 2.4rem;
+      color: #ff0000;
+      font-weight: bold;
+    }
+
+    /* 3. Full Screen Tamil Comedy Reveal */
+    #prank-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+      background-size: 200% 200%;
+      animation: gradientBG 4s ease infinite;
+      color: #fff;
+      font-family: 'Noto Sans Tamil', sans-serif;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px;
+      z-index: 2000;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .comedy-card {
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 24px;
+      padding: 35px 25px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .emoji-bounce {
+      font-size: 4.5rem;
+      display: inline-block;
+      animation: bounce 0.8s infinite alternate;
+      margin-bottom: 10px;
+    }
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-15px); }
+    }
+    .comedy-card h1 {
+      font-size: 1.9rem;
+      color: #00ff88;
+      margin-bottom: 15px;
+      font-weight: 900;
+    }
+    .comedy-card p {
+      font-size: 1.15rem;
+      color: #fff;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+    .sub-joke {
+      font-size: 0.95rem !important;
+      color: #ffe600 !important;
+      background: rgba(255,255,255,0.1);
+      padding: 10px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Step 1: Pure Photo Only (No text, no sound) -->
+  <div id="photo-screen" onclick="startPrank()">
+    <img src="https://i.ibb.co/SX5PKV6h/IMG-20261206-144726.jpg" alt="">
+  </div>
+
+  <!-- Step 2: 10-Second Hack Screen -->
+  <div id="hack-screen" class="flash-red">
+    <div id="header">⚠️ CRITICAL BREACH: DEVICE HACKED ⚠️</div>
+    <div id="terminal"></div>
+    <div id="timer-box">
+      <div>PERMANENT DATA WIPE IN:</div>
+      <div id="countdown">10.00s</div>
+    </div>
+  </div>
+
+  <!-- Step 3: Full Screen Tamil Comedy Reveal -->
+  <div id="prank-screen">
+    <div class="comedy-card">
+      <div class="emoji-bounce">🤣</div>
+      <h1>ஹார்ட் அட்டாக் வந்திடுச்சா?!</h1>
+      <p>பயப்படாதீங்க மச்சான்! உங்க போன் <b>ஹேக் (Hack) செய்யப்படவில்லை!</b></p>
+      <p class="sub-joke">உங்க போன்ல இருக்கிறத ஹேக் பண்ணி நாங்க என்ன பண்ணப் போறோம்? 😂 சும்மா ஒரு சின்ன பிராங்க்!</p>
+    </div>
+  </div>
+
+  <script>
+    const photoScreen = document.getElementById('photo-screen');
+    const hackScreen = document.getElementById('hack-screen');
+    const terminal = document.getElementById('terminal');
+    const countdownEl = document.getElementById('countdown');
+    const prankScreen = document.getElementById('prank-screen');
+
+    const platform = navigator.platform || "Android System";
+    const cores = navigator.hardwareConcurrency || 8;
+    const screenRes = `${window.screen.width}x${window.screen.height}`;
+
+    const hackLines = [
+      "[!] Bypassing Android firewall & kernel protection...",
+      `[!] Target locked: ${platform} | ${cores}-Core | ${screenRes}`,
+      "<span class='danger'>[CRITICAL] Remote Trojan payload injected!</span>",
+      "[+] Establishing darknet tunnel to 185.220.101.4:8080...",
+      "[+] Extracting WhatsApp chat history & voice notes...",
+      "<span class='warn'>[!] Reading SMS inbox & Banking OTP tokens...</span>",
+      "[+] Uploading DCIM/Camera gallery (1,420 files)...",
+      "[+] Front camera silent stream: ACTIVE",
+      "[+] Cloning Contacts & Call logs (100% completed)...",
+      "<span class='danger'>[ALERT] Disabling Power & Back buttons...</span>",
+      "[!] Injecting boot-sector wipe script 0x000F4A...",
+      "<span class='danger'>[WARNING] Formatting internal storage in 3 seconds...</span>"
+    ];
+
+    let started = false;
+
+    function startPrank() {
+      if (started) return;
+      started = true;
+
+      // 1. Full Screen
+      const docEl = document.documentElement;
+      if (docEl.requestFullscreen) {
+        docEl.requestFullscreen().catch(() => {});
+      } else if (docEl.webkitRequestFullscreen) {
+        docEl.webkitRequestFullscreen();
+      }
+
+      // 2. Hide Photo & Show Hack Screen
+      photoScreen.style.display = 'none';
+      hackScreen.style.display = 'flex';
+
+      // 3. Vibration & Alarm Sound
+      if (navigator.vibrate) {
+        navigator.vibrate([500, 200, 500, 200, 700, 200, 800, 200, 1000]);
+      }
+
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(850, ctx.currentTime);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => osc.stop(), 9500);
+      } catch (e) {}
+
+      // 4. Start scrolling English hack text
+      let lineIndex = 0;
+      const textInterval = setInterval(() => {
+        const p = document.createElement('div');
+        if (lineIndex < hackLines.length) {
+          p.innerHTML = hackLines[lineIndex];
+          lineIndex++;
+        } else {
+          const randomHex = Math.random().toString(16).substring(2, 12).toUpperCase();
+          const folders = ["DCIM/Camera", "WhatsApp/Media", "Download", "Pictures/Screenshots"];
+          const randFolder = folders[Math.floor(Math.random() * folders.length)];
+          p.innerHTML = `<span class='danger'>WIPING: /storage/emulated/0/${randFolder}/FILE_${randomHex}.dat</span>`;
+        }
+        terminal.appendChild(p);
+        terminal.scrollTop = terminal.scrollHeight;
+      }, 320);
+
+      // 5. 10-Second Countdown
+      let timeLeft = 10.0;
+      const timerInterval = setInterval(() => {
+        timeLeft -= 0.05;
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          clearInterval(textInterval);
+          hackScreen.style.display = 'none';
+          prankScreen.style.display = 'flex';
+        } else {
+          countdownEl.textContent = timeLeft.toFixed(2) + "s";
+        }
+      }, 50);
+    }
+  </script>
+</body>
+</html>
